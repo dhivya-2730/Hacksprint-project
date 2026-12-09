@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #0a1525;
+  --color-panel: #101f31;
+  --color-mint: #62ead2;
+  --color-ink: #102034;
+  --color-muted: #4c5e70;
+  --color-line: #dce5eb;
+  --font-sans: 'DM Sans', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+  --font-display: 'Manrope', 'Noto Sans Tamil', 'Noto Sans Devanagari', sans-serif;
+}
+
+@layer base {
+  body { @apply bg-[#f7f9fb] text-ink; }
+  button:not(:disabled) { cursor: pointer; }
+  html { scroll-behavior: smooth; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
